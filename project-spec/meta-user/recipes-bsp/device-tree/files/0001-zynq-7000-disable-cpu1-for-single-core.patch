@@ -1,0 +1,124 @@
+--- a/device_tree/data/kernel_dtsi/2024.2/zynq/zynq-7000.dtsi
++++ b/device_tree/data/kernel_dtsi/2024.2/zynq/zynq-7000.dtsi
+@@ -36,13 +36,14 @@
+ 				333334  1000000
+ 			>;
+ 		};
+-
++		/*
+ 		cpu1: cpu@1 {
+ 			compatible = "arm,cortex-a9";
+ 			device_type = "cpu";
+ 			reg = <1>;
+ 			clocks = <&clkc 3>;
+ 		};
++		*/
+ 	};
+ 
+ 	fpga_full: fpga-region {
+@@ -70,6 +71,7 @@
+ 		regulator-always-on;
+ 	};
+ 
++	/*
+ 	replicator {
+ 		compatible = "arm,coresight-static-replicator";
+ 		clocks = <&clkc 27>, <&clkc 46>, <&clkc 47>;
+@@ -79,7 +81,6 @@
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 
+-			/* replicator output ports */
+ 			port@0 {
+ 				reg = <0>;
+ 				replicator_out_port0: endpoint {
+@@ -94,7 +95,6 @@
+ 			};
+ 		};
+ 		in-ports {
+-			/* replicator input port */
+ 			port {
+ 				replicator_in_port0: endpoint {
+ 					remote-endpoint = <&funnel_out_port>;
+@@ -102,6 +102,7 @@
+ 			};
+ 		};
+ 	};
++	*/
+ 
+ 	amba: axi {
+ 		bootph-all;
+@@ -469,7 +470,7 @@
+ 			reg = <0xf8005000 0x1000>;
+ 			timeout-sec = <10>;
+ 		};
+-
++		/*
+ 		etb@f8801000 {
+ 			compatible = "arm,coresight-etb10", "arm,primecell";
+ 			reg = <0xf8801000 0x1000>;
+@@ -483,7 +484,8 @@
+ 				};
+ 			};
+ 		};
+-
++		*/
++		/*
+ 		tpiu@f8803000 {
+ 			compatible = "arm,coresight-tpiu", "arm,primecell";
+ 			reg = <0xf8803000 0x1000>;
+@@ -497,14 +499,14 @@
+ 				};
+ 			};
+ 		};
+-
++		*/
++		/*
+ 		funnel@f8804000 {
+ 			compatible = "arm,coresight-static-funnel", "arm,primecell";
+ 			reg = <0xf8804000 0x1000>;
+ 			clocks = <&clkc 27>, <&clkc 46>, <&clkc 47>;
+ 			clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+ 
+-			/* funnel output ports */
+ 			out-ports {
+ 				port {
+ 					funnel_out_port: endpoint {
+@@ -518,7 +520,6 @@
+ 				#address-cells = <1>;
+ 				#size-cells = <0>;
+ 
+-				/* funnel input ports */
+ 				port@0 {
+ 					reg = <0>;
+ 					funnel0_in_port0: endpoint {
+@@ -536,10 +537,10 @@
+ 				port@2 {
+ 					reg = <2>;
+ 				};
+-				/* The other input ports are not connect to anything */
+ 			};
+ 		};
+-
++		*/
++		/*
+ 		ptm@f889c000 {
+ 			compatible = "arm,coresight-etm3x", "arm,primecell";
+ 			reg = <0xf889c000 0x1000>;
+@@ -554,7 +555,8 @@
+ 				};
+ 			};
+ 		};
+-
++		*/
++		/*
+ 		ptm@f889d000 {
+ 			compatible = "arm,coresight-etm3x", "arm,primecell";
+ 			reg = <0xf889d000 0x1000>;
+@@ -569,5 +571,6 @@
+ 				};
+ 			};
+ 		};
++		*/
+ 	};
+ };

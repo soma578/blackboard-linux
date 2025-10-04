@@ -1,0 +1,17 @@
+/include/ "system-conf.dtsi"
+/ {
+    chosen {
+        bootargs = "console=ttyPS0,115200 root=/dev/mmcblk0p2 rw rootwait";
+    };
+};
+
+&gem0 {
+    status = "okay";
+    phy-mode = "rgmii-id";
+    phy-handle = <&ethernet_phy>;
+    
+    ethernet_phy: ethernet-phy@0 {
+        reg = <0>;
+        device_type = "ethernet-phy";
+    };
+};
